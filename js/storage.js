@@ -9,7 +9,7 @@ const DEFAULT_SAVE = {
   companion: { name: "Mochi", currentState: "idle", visits: 0 },
   discoveries: [],
   interactions: {},
-  settings: { reducedMotion: false, sound: false }
+  settings: { reducedMotion: false }
 };
 
 function openDatabase() {

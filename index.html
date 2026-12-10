@@ -4,45 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#e9e1cf">
-  <meta name="description" content="A little world away from the internet.">
-  <title>Elsewhere — The Clearing</title>
+  <meta name="description" content="A small world to visit for a little while.">
+  <title>Elsewhere</title>
   <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" href="./css/main.css">
 </head>
 <body>
   <main class="app-shell">
-    <header class="topbar">
-      <a class="wordmark" href="./" aria-label="Elsewhere home">
-        <span class="wordmark-mark" aria-hidden="true">✳</span>
-        <span>elsewhere</span>
-      </a>
-      <div class="topbar-right">
-        <span class="weather-note" id="weather-note">a little after the rain</span>
-        <button class="icon-button" id="journal-open" aria-label="Open field journal" title="Field journal">
-          <span aria-hidden="true">▤</span><span class="count" id="discovery-count">0</span>
-        </button>
-        <button class="icon-button" id="settings-open" aria-label="Open settings" title="Settings">⚙</button>
-      </div>
-    </header>
-
-    <section class="intro">
-      <div>
-        <p class="eyebrow">A PLACE BETWEEN HERE AND THERE</p>
-        <h1>The Clearing</h1>
-        <p class="intro-copy" id="scene-caption">The old tree has been here longer than anyone can remember.</p>
-      </div>
-      <div class="season-control">
-        <label for="season-select">The world is in</label>
-        <select id="season-select" aria-label="Choose season">
-          <option value="auto">its own season</option>
-          <option value="spring">spring</option>
-          <option value="summer">summer</option>
-          <option value="autumn">autumn</option>
-          <option value="winter">winter</option>
-        </select>
-      </div>
-    </section>
+    <div class="quiet-controls" aria-label="World controls">
+      <button class="icon-button" id="journal-open" aria-label="Open field journal" title="Field journal">▤<span class="count" id="discovery-count">0</span></button>
+      <button class="icon-button" id="settings-open" aria-label="Open settings" title="Settings">⚙</button>
+    </div>
 
     <section class="world-frame" aria-label="Interactive woodland clearing">
       <div class="world-art" id="world-art">
@@ -194,54 +167,44 @@
             <circle class="firefly firefly-three" cx="1020" cy="350" r="4"/>
           </g>
         </svg>
-        <div class="scene-hint" id="scene-hint">Psst. Try touching things.</div>
-        <div class="toast" id="toast" role="status" aria-live="polite"></div>
       </div>
     </section>
 
-    <nav class="activity-dock" aria-label="Elsewhere activities">
-      <button class="dock-button active" data-panel="explore"><span>⌁</span><small>Wander</small></button>
-      <button class="dock-button" data-panel="journal"><span>▤</span><small>Journal</small></button>
-      <button class="dock-button" data-panel="little-games"><span>✳</span><small>Play</small></button>
-      <button class="dock-button" data-panel="daydream"><span>☁</span><small>Daydream</small></button>
-    </nav>
-
-    <section class="below-world" id="activity-panel" aria-live="polite">
-      <p class="panel-kicker">A SMALL THING TO DO</p>
-      <div class="panel-content" id="panel-content">
-        <h2>Take your time.</h2>
-        <p>There is no particular reason to be here. That's rather the point.</p>
-      </div>
+    <section class="message-slot" aria-live="polite" aria-atomic="true">
+      <p id="world-message">A little clearing, tucked away from everything else.</p>
     </section>
-
-    <footer class="footer-note">
-      <span>Nothing here needs doing.</span>
-      <span>✳</span>
-      <span>Your little world is saved here.</span>
-    </footer>
   </main>
 
-  <dialog id="journal-dialog" class="paper-dialog">
-    <div class="dialog-heading">
-      <div><p class="eyebrow">FIELD NOTES & FOUND THINGS</p><h2>Your little journal</h2></div>
-      <button class="close-button" data-close="journal-dialog" aria-label="Close journal">×</button>
+  <section class="sleep-screen" id="sleep-screen" hidden aria-live="polite">
+    <div class="sleep-card">
+      <div class="sleep-moon" aria-hidden="true">☾</div>
+      <p class="sleep-eyebrow">THE CLEARING IS RESTING</p>
+      <h1 id="sleep-title">Time for a little pause.</h1>
+      <p id="sleep-copy">Choose how long the world should nap.</p>
+      <div class="nap-choices" id="nap-choices">
+        <button class="nap-choice" data-nap="15">15 minutes</button>
+        <button class="nap-choice" data-nap="30">30 minutes</button>
+        <button class="nap-choice" data-nap="60">1 hour</button>
+      </div>
+      <p class="sleep-countdown" id="sleep-countdown" hidden></p>
+      <button class="wake-button" id="wake-button" disabled hidden>Hold to wake the world</button>
+      <p class="wake-hint" id="wake-hint" hidden>Keep holding until the little light fills.</p>
+      <div class="wake-progress" id="wake-progress" hidden><span></span></div>
     </div>
+  </section>
+
+  <dialog id="journal-dialog" class="paper-dialog">
+    <div class="dialog-heading"><div><p class="eyebrow">FIELD NOTES</p><h2>Your little journal</h2></div><button class="close-button" data-close="journal-dialog" aria-label="Close journal">×</button></div>
     <p class="dialog-intro">A record of things that have crossed your path.</p>
     <div id="journal-list" class="journal-list"></div>
-    <div class="dialog-actions">
-      <button class="text-button" id="export-save">Export my world</button>
-      <button class="text-button danger" id="reset-save">Start over</button>
-    </div>
+    <div class="dialog-actions"><button class="text-button" id="export-save">Export my world</button><button class="text-button danger" id="reset-save">Start over</button></div>
   </dialog>
 
   <dialog id="settings-dialog" class="paper-dialog">
-    <div class="dialog-heading">
-      <div><p class="eyebrow">MAKE YOURSELF COMFORTABLE</p><h2>Little settings</h2></div>
-      <button class="close-button" data-close="settings-dialog" aria-label="Close settings">×</button>
-    </div>
+    <div class="dialog-heading"><div><p class="eyebrow">A FEW PREFERENCES</p><h2>World settings</h2></div><button class="close-button" data-close="settings-dialog" aria-label="Close settings">×</button></div>
+    <label class="setting-row" for="season-select"><span>Season</span><select id="season-select"><option value="auto">The world's own season</option><option value="spring">Spring</option><option value="summer">Summer</option><option value="autumn">Autumn</option><option value="winter">Winter</option></select></label>
     <label class="setting-row"><span>Reduce movement</span><input type="checkbox" id="motion-toggle"></label>
-    <label class="setting-row"><span>Quiet mode (no sound)</span><input type="checkbox" id="sound-toggle" checked></label>
-    <p class="small-note">Elsewhere saves your discoveries on this device. Export a backup from your journal if you want to keep a copy.</p>
+    <p class="small-note">Your discoveries are saved on this device. Elsewhere is entirely silent.</p>
   </dialog>
 
   <script type="module" src="./js/app.js"></script>

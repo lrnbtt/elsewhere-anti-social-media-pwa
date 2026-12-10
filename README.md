@@ -45,3 +45,10 @@ On Android Chrome, open the published HTTPS URL, use the browser menu and choose
 - The first offline visit requires one successful online load so the service worker can cache the app shell.
 - Browser storage is local to the browser/device. Export a backup before clearing site data.
 - This is an initial playable foundation. The scene and character art are original hand-authored SVG, intended to be refined and expanded.
+
+
+## Visit and rest cycle
+
+Elsewhere allows a two-minute visit. When the time is up, the clearing asks you to choose a 15-minute, 30-minute, or one-hour nap. The world remains asleep until the chosen rest period has passed; then hold the wake button for a moment to return. The timer and nap end time are saved locally, so refreshing or reopening the app does not reset them.
+
+There is no audio code or sound setting in this project. Object responses appear in the fixed message area directly beneath the illustration.

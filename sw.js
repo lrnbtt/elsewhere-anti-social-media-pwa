@@ -1,4 +1,4 @@
-const CACHE_NAME = "elsewhere-v01";
+const CACHE_NAME = "elsewhere-v02";
 const APP_SHELL = [
   "./",
   "./index.html",
