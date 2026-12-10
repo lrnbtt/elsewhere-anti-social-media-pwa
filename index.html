@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e9e1cf">
+  <meta name="description" content="A little world away from the internet.">
+  <title>Elsewhere — The Clearing</title>
+  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="./" aria-label="Elsewhere home">
+        <span class="wordmark-mark" aria-hidden="true">✳</span>
+        <span>elsewhere</span>
+      </a>
+      <div class="topbar-right">
+        <span class="weather-note" id="weather-note">a little after the rain</span>
+        <button class="icon-button" id="journal-open" aria-label="Open field journal" title="Field journal">
+          <span aria-hidden="true">▤</span><span class="count" id="discovery-count">0</span>
+        </button>
+        <button class="icon-button" id="settings-open" aria-label="Open settings" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <section class="intro">
+      <div>
+        <p class="eyebrow">A PLACE BETWEEN HERE AND THERE</p>
+        <h1>The Clearing</h1>
+        <p class="intro-copy" id="scene-caption">The old tree has been here longer than anyone can remember.</p>
+      </div>
+      <div class="season-control">
+        <label for="season-select">The world is in</label>
+        <select id="season-select" aria-label="Choose season">
+          <option value="auto">its own season</option>
+          <option value="spring">spring</option>
+          <option value="summer">summer</option>
+          <option value="autumn">autumn</option>
+          <option value="winter">winter</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="world-frame" aria-label="Interactive woodland clearing">
+      <div class="world-art" id="world-art">
+        <svg id="clearing-scene" viewBox="0 0 1200 760" role="group" aria-label="An illustrated woodland clearing. Explore by selecting the objects.">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#d9dfc9"/>
+              <stop offset="1" stop-color="#f0dfbd"/>
+            </linearGradient>
+            <linearGradient id="pond-water" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#9eb8ad"/>
+              <stop offset="1" stop-color="#668f87"/>
+            </linearGradient>
+            <filter id="soft-shadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="7"/>
+            </filter>
+          </defs>
+
+          <!-- Layer 1: sky and distant hills -->
+          <g id="layer-sky">
+            <rect width="1200" height="760" fill="url(#sky)"/>
+            <circle cx="940" cy="145" r="57" fill="#f7e6b5" opacity=".85"/>
+            <path d="M0 350 Q145 250 290 330 T590 320 T890 300 T1200 330 L1200 760 L0 760Z" fill="#b6c5a1"/>
+            <path d="M0 410 Q180 330 370 405 T760 380 T1200 405 L1200 760 L0 760Z" fill="#93ad87"/>
+            <g fill="#789678" opacity=".8">
+              <path d="M0 410 Q25 280 80 410Z"/><path d="M60 410 Q100 260 145 410Z"/>
+              <path d="M1040 405 Q1085 255 1130 405Z"/><path d="M1110 410 Q1150 290 1200 410Z"/>
+            </g>
+          </g>
+
+          <!-- Layer 2: distant details -->
+          <g id="layer-distance" opacity=".9">
+            <path d="M0 495 Q250 430 500 485 T1000 475 T1200 490 L1200 760 L0 760Z" fill="#789678"/>
+            <g fill="#66856d">
+              <circle cx="160" cy="365" r="48"/><circle cx="215" cy="382" r="55"/>
+              <circle cx="1010" cy="360" r="60"/><circle cx="1080" cy="380" r="48"/>
+            </g>
+          </g>
+
+          <!-- Layer 3: clearing ground -->
+          <g id="layer-ground">
+            <path d="M0 500 Q170 445 350 505 T720 490 T1200 500 L1200 760 L0 760Z" fill="#8fa77b"/>
+            <path d="M0 585 Q230 520 440 580 T850 560 T1200 590 L1200 760 L0 760Z" fill="#a5b184"/>
+            <path d="M0 690 Q240 625 460 675 T900 660 T1200 680 L1200 760 L0 760Z" fill="#c3b78c" opacity=".55"/>
+          </g>
+
+          <!-- Layer 4: crooked tree -->
+          <g id="obj-tree" class="world-object" data-object-id="crooked-tree" role="button" tabindex="0" aria-label="Inspect the crooked tree">
+            <ellipse cx="245" cy="645" rx="180" ry="27" fill="#5c765d" opacity=".25" filter="url(#soft-shadow)"/>
+            <path d="M178 650 Q208 555 198 466 Q190 365 242 290 Q274 245 256 183 Q250 145 292 125 Q326 115 340 150 Q314 166 312 197 Q303 250 340 286 Q375 320 354 374 Q333 425 359 488 Q382 560 400 650Z" fill="#866447" stroke="#5d4a3b" stroke-width="9" stroke-linejoin="round"/>
+            <path d="M245 640 Q274 540 255 457 Q238 360 281 300 Q306 264 292 204" fill="none" stroke="#b48b60" stroke-width="17" stroke-linecap="round"/>
+            <path d="M302 294 Q390 240 426 178 Q442 150 473 159 Q483 183 457 205 Q412 254 349 330" fill="#866447" stroke="#5d4a3b" stroke-width="8"/>
+            <path d="M225 358 Q152 295 112 250 Q91 227 69 239 Q61 260 88 282 Q145 337 215 405" fill="#866447" stroke="#5d4a3b" stroke-width="8"/>
+            <g fill="#708b68" stroke="#526e59" stroke-width="6">
+              <path d="M70 260 Q28 211 66 160 Q83 104 151 119 Q194 74 242 119 Q286 73 335 115 Q394 105 420 161 Q465 190 428 240 Q395 291 328 273 Q277 315 224 280 Q165 314 127 280Z"/>
+              <path d="M270 174 Q248 112 298 69 Q352 43 390 89 Q444 89 453 144 Q474 192 425 219 Q373 248 330 212Z"/>
+            </g>
+            <g fill="#91a67b" opacity=".8">
+              <circle cx="116" cy="190" r="26"/><circle cx="194" cy="142" r="31"/><circle cx="324" cy="114" r="25"/><circle cx="386" cy="183" r="28"/>
+            </g>
+            <path d="M185 648 Q240 620 285 650 M310 650 Q345 615 383 647" stroke="#5d4a3b" stroke-width="9" fill="none" stroke-linecap="round"/>
+            <path d="M205 482 Q226 461 246 480" stroke="#5d4a3b" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M265 500 Q287 480 302 500" stroke="#5d4a3b" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <text x="246" y="690" class="scene-whisper">the old one</text>
+          </g>
+
+          <!-- Layer 5: pond -->
+          <g id="obj-pond" class="world-object" data-object-id="pond" role="button" tabindex="0" aria-label="Tap the pond">
+            <ellipse cx="880" cy="600" rx="215" ry="83" fill="#587b70" opacity=".3"/>
+            <path d="M684 579 Q720 508 840 518 Q944 488 1050 548 Q1120 594 1050 643 Q950 692 816 660 Q690 650 684 579Z" fill="url(#pond-water)" stroke="#587b70" stroke-width="9"/>
+            <path d="M728 576 Q805 545 885 565 T1033 570" fill="none" stroke="#d4e0c5" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+            <path d="M765 618 Q850 595 930 618" fill="none" stroke="#d4e0c5" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+            <g fill="#789c78" stroke="#526f5c" stroke-width="4">
+              <path d="M728 547 Q684 520 670 550 Q706 567 728 547Z"/>
+              <path d="M1040 630 Q1084 597 1104 626 Q1076 653 1040 630Z"/>
+            </g>
+            <g class="pond-ripple" fill="none" stroke="#e8ead3" stroke-width="4" opacity=".8">
+              <ellipse cx="870" cy="580" rx="28" ry="9"/><ellipse cx="870" cy="580" rx="50" ry="16"/>
+            </g>
+            <text x="884" y="704" class="scene-whisper">the listening pond</text>
+          </g>
+
+          <!-- Layer 6: mushrooms -->
+          <g id="obj-mushrooms" class="world-object" data-object-id="mushroom-cluster" role="button" tabindex="0" aria-label="Inspect the mushrooms">
+            <path d="M520 643 Q525 590 542 574 Q560 556 574 580 Q590 605 590 648Z" fill="#eee0bd" stroke="#725b49" stroke-width="6"/>
+            <path d="M490 590 Q494 540 555 526 Q617 531 626 586 Q570 605 490 590Z" fill="#c87961" stroke="#805546" stroke-width="7"/>
+            <g fill="#f1dfbd"><circle cx="536" cy="559" r="8"/><circle cx="570" cy="548" r="7"/><circle cx="598" cy="574" r="9"/></g>
+            <path d="M610 656 Q616 619 628 608 Q645 590 658 615 Q670 637 669 660Z" fill="#e8d7b5" stroke="#725b49" stroke-width="5"/>
+            <path d="M594 622 Q604 583 643 581 Q686 587 692 625 Q645 638 594 622Z" fill="#dca16d" stroke="#805546" stroke-width="6"/>
+            <g fill="#f3e6c9"><circle cx="628" cy="600" r="6"/><circle cx="660" cy="608" r="6"/></g>
+          </g>
+
+          <!-- Layer 7: flowers -->
+          <g id="obj-flowers" class="world-object" data-object-id="flower-patch" role="button" tabindex="0" aria-label="Pick a flower">
+            <g stroke="#55795b" stroke-width="5" fill="none" stroke-linecap="round">
+              <path d="M430 690 Q425 635 447 600"/><path d="M470 710 Q474 650 487 630"/><path d="M1100 696 Q1090 642 1114 606"/>
+            </g>
+            <g fill="#e6b6ad" stroke="#9b7167" stroke-width="3">
+              <circle cx="447" cy="594" r="12"/><circle cx="431" cy="600" r="12"/><circle cx="447" cy="611" r="12"/><circle cx="461" cy="600" r="12"/>
+              <circle cx="487" cy="625" r="11"/><circle cx="473" cy="631" r="11"/><circle cx="487" cy="641" r="11"/><circle cx="501" cy="631" r="11"/>
+            </g>
+            <g fill="#e4b65f"><circle cx="447" cy="601" r="7"/><circle cx="487" cy="632" r="7"/></g>
+            <g fill="#f3d98d" stroke="#b18b4f" stroke-width="3">
+              <circle cx="1114" cy="601" r="11"/><circle cx="1100" cy="607" r="11"/><circle cx="1114" cy="619" r="11"/><circle cx="1128" cy="607" r="11"/>
+            </g>
+            <circle cx="1114" cy="608" r="6" fill="#a96c51"/>
+          </g>
+
+          <!-- Layer 8: fallen log -->
+          <g id="obj-log" class="world-object" data-object-id="fallen-log" role="button" tabindex="0" aria-label="Look under the fallen log">
+            <path d="M730 692 Q778 653 870 675 Q923 690 944 719 L765 744 Q720 731 730 692Z" fill="#9a7151" stroke="#674e3e" stroke-width="7"/>
+            <ellipse cx="932" cy="709" rx="21" ry="26" fill="#c69b6d" stroke="#674e3e" stroke-width="6"/>
+            <ellipse cx="932" cy="709" rx="9" ry="13" fill="none" stroke="#8c654a" stroke-width="4"/>
+            <path d="M760 684 Q780 676 799 684" stroke="#cba477" stroke-width="5" fill="none"/>
+          </g>
+
+          <!-- Layer 9: mysterious stone -->
+          <g id="obj-stone" class="world-object" data-object-id="mysterious-stone" role="button" tabindex="0" aria-label="Read the mysterious stone">
+            <path d="M1000 482 Q1008 437 1054 432 Q1097 442 1110 486 Q1090 515 1038 510 Q1008 509 1000 482Z" fill="#9d9b83" stroke="#666b5c" stroke-width="6"/>
+            <path d="M1035 466 Q1053 449 1071 467 M1045 487 Q1062 478 1077 487" stroke="#e9dfc6" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <circle cx="1058" cy="479" r="4" fill="#e9dfc6"/>
+          </g>
+
+          <!-- Layer 10: companion -->
+          <g id="companion" class="companion world-object" data-object-id="mothling" role="button" tabindex="0" aria-label="Say hello to the little creature">
+            <ellipse cx="380" cy="566" rx="45" ry="12" fill="#4f6655" opacity=".2"/>
+            <g class="moth-wings">
+              <path d="M376 534 Q327 480 316 519 Q315 551 369 555Z" fill="#e8d8bd" stroke="#776b5c" stroke-width="5"/>
+              <path d="M391 534 Q433 480 447 519 Q447 551 398 555Z" fill="#e8d8bd" stroke="#776b5c" stroke-width="5"/>
+              <path d="M375 541 Q347 514 335 530 M398 541 Q422 514 434 530" stroke="#b89c7d" stroke-width="4" fill="none"/>
+            </g>
+            <ellipse cx="384" cy="548" rx="24" ry="28" fill="#b99b7b" stroke="#776b5c" stroke-width="5"/>
+            <circle cx="376" cy="544" r="3.5" fill="#403c35"/><circle cx="392" cy="544" r="3.5" fill="#403c35"/>
+            <path d="M379 555 Q384 560 389 555" stroke="#665348" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M376 520 Q365 498 357 505 M392 520 Q404 498 411 505" stroke="#776b5c" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="357" cy="505" r="5" fill="#d8b78f"/><circle cx="411" cy="505" r="5" fill="#d8b78f"/>
+          </g>
+
+          <!-- Foreground grasses -->
+          <g id="layer-foreground" fill="none" stroke="#607b5e" stroke-width="6" stroke-linecap="round">
+            <path d="M30 760 Q45 705 28 674 M45 760 Q68 712 86 698 M1160 760 Q1140 708 1160 680 M1180 760 Q1172 716 1195 702"/>
+            <path d="M650 760 Q642 719 662 693 M675 760 Q690 720 710 710"/>
+          </g>
+
+          <!-- Ambient particles -->
+          <g id="ambient-particles" aria-hidden="true">
+            <circle class="firefly firefly-one" cx="570" cy="340" r="4"/>
+            <circle class="firefly firefly-two" cx="760" cy="280" r="3"/>
+            <circle class="firefly firefly-three" cx="1020" cy="350" r="4"/>
+          </g>
+        </svg>
+        <div class="scene-hint" id="scene-hint">Psst. Try touching things.</div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <nav class="activity-dock" aria-label="Elsewhere activities">
+      <button class="dock-button active" data-panel="explore"><span>⌁</span><small>Wander</small></button>
+      <button class="dock-button" data-panel="journal"><span>▤</span><small>Journal</small></button>
+      <button class="dock-button" data-panel="little-games"><span>✳</span><small>Play</small></button>
+      <button class="dock-button" data-panel="daydream"><span>☁</span><small>Daydream</small></button>
+    </nav>
+
+    <section class="below-world" id="activity-panel" aria-live="polite">
+      <p class="panel-kicker">A SMALL THING TO DO</p>
+      <div class="panel-content" id="panel-content">
+        <h2>Take your time.</h2>
+        <p>There is no particular reason to be here. That's rather the point.</p>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>Nothing here needs doing.</span>
+      <span>✳</span>
+      <span>Your little world is saved here.</span>
+    </footer>
+  </main>
+
+  <dialog id="journal-dialog" class="paper-dialog">
+    <div class="dialog-heading">
+      <div><p class="eyebrow">FIELD NOTES & FOUND THINGS</p><h2>Your little journal</h2></div>
+      <button class="close-button" data-close="journal-dialog" aria-label="Close journal">×</button>
+    </div>
+    <p class="dialog-intro">A record of things that have crossed your path.</p>
+    <div id="journal-list" class="journal-list"></div>
+    <div class="dialog-actions">
+      <button class="text-button" id="export-save">Export my world</button>
+      <button class="text-button danger" id="reset-save">Start over</button>
+    </div>
+  </dialog>
+
+  <dialog id="settings-dialog" class="paper-dialog">
+    <div class="dialog-heading">
+      <div><p class="eyebrow">MAKE YOURSELF COMFORTABLE</p><h2>Little settings</h2></div>
+      <button class="close-button" data-close="settings-dialog" aria-label="Close settings">×</button>
+    </div>
+    <label class="setting-row"><span>Reduce movement</span><input type="checkbox" id="motion-toggle"></label>
+    <label class="setting-row"><span>Quiet mode (no sound)</span><input type="checkbox" id="sound-toggle" checked></label>
+    <p class="small-note">Elsewhere saves your discoveries on this device. Export a backup from your journal if you want to keep a copy.</p>
+  </dialog>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
