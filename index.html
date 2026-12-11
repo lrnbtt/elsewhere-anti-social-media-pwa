@@ -3,10 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#e9e1cf">
+  <meta name="theme-color" content="#d9dfc9">
   <meta name="description" content="A small world to visit for a little while.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <title>Elsewhere</title>
   <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
   <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" href="./css/main.css">
 </head>
@@ -18,51 +21,70 @@
     </div>
 
     <section class="world-frame" aria-label="Interactive woodland clearing">
-      <div class="world-art" id="world-art">
-        <svg id="clearing-scene" viewBox="0 0 1200 760" role="group" aria-label="An illustrated woodland clearing. Explore by selecting the objects.">
-          <defs>
-            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#d9dfc9"/>
-              <stop offset="1" stop-color="#f0dfbd"/>
-            </linearGradient>
-            <linearGradient id="pond-water" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#9eb8ad"/>
-              <stop offset="1" stop-color="#668f87"/>
-            </linearGradient>
-            <filter id="soft-shadow" x="-30%" y="-30%" width="160%" height="160%">
-              <feGaussianBlur stdDeviation="7"/>
-            </filter>
-          </defs>
+      <svg id="clearing-scene" viewBox="0 0 600 960" preserveAspectRatio="xMidYMid slice" role="group" aria-label="An illustrated woodland clearing. Explore by selecting the objects.">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" style="stop-color:var(--sky-top)"/>
+            <stop offset="1" style="stop-color:var(--sky-bot)"/>
+          </linearGradient>
+          <linearGradient id="pond-water" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#9eb8ad"/><stop offset="1" stop-color="#668f87"/>
+          </linearGradient>
+          <filter id="soft-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+        </defs>
 
-          <!-- Layer 1: sky and distant hills -->
-          <g id="layer-sky">
-            <rect width="1200" height="760" fill="url(#sky)"/>
-            <circle cx="940" cy="145" r="57" fill="#f7e6b5" opacity=".85"/>
-            <path d="M0 350 Q145 250 290 330 T590 320 T890 300 T1200 330 L1200 760 L0 760Z" fill="#b6c5a1"/>
-            <path d="M0 410 Q180 330 370 405 T760 380 T1200 405 L1200 760 L0 760Z" fill="#93ad87"/>
-            <g fill="#789678" opacity=".8">
-              <path d="M0 410 Q25 280 80 410Z"/><path d="M60 410 Q100 260 145 410Z"/>
-              <path d="M1040 405 Q1085 255 1130 405Z"/><path d="M1110 410 Q1150 290 1200 410Z"/>
-            </g>
+        <!-- Sky, sun, drifting clouds and the night-time stars -->
+        <g id="layer-sky">
+          <rect x="-1400" y="-300" width="3400" height="1300" fill="url(#sky)"/>
+          <g id="stars" fill="#f7efc8">
+            <path d="M150 70 A32 32 0 1 0 176 128 A25 25 0 1 1 150 70Z"/>
+            <circle cx="60" cy="60" r="2.5"/><circle cx="250" cy="40" r="3"/><circle cx="330" cy="110" r="2.5"/><circle cx="520" cy="70" r="3"/>
+            <circle cx="90" cy="190" r="2"/><circle cx="410" cy="215" r="2.5"/><circle cx="560" cy="200" r="2"/><circle cx="230" cy="150" r="2"/><circle cx="480" cy="30" r="2"/>
           </g>
+          <circle class="sun" cx="440" cy="150" r="46" fill="#f7e6b5" opacity=".85"/>
+          <g class="cloud cloud-a"><path d="M40 230q10-26 40-22q18-22 46-6q30-4 34 20q-60 12-120 8Z" fill="#f7f0dc" opacity=".75"/></g>
+          <g class="cloud cloud-b"><path d="M340 290q8-22 34-18q16-18 40-5q26-3 30 17q-52 10-104 6Z" fill="#f7f0dc" opacity=".6"/></g>
+        </g>
 
-          <!-- Layer 2: distant details -->
-          <g id="layer-distance" opacity=".9">
-            <path d="M0 495 Q250 430 500 485 T1000 475 T1200 490 L1200 760 L0 760Z" fill="#789678"/>
-            <g fill="#66856d">
-              <circle cx="160" cy="365" r="48"/><circle cx="215" cy="382" r="55"/>
-              <circle cx="1010" cy="360" r="60"/><circle cx="1080" cy="380" r="48"/>
-            </g>
+        <!-- Distant hills and tree line -->
+        <g id="layer-distance">
+          <path d="M-1400 340 L0 340 Q150 250 300 330 T600 315 L2000 325 L2000 960 L-1400 960Z" fill="#b6c5a1"/>
+          <path d="M-1400 420 L0 420 Q180 340 360 410 T600 400 L2000 410 L2000 960 L-1400 960Z" fill="#93ad87"/>
+          <g fill="#789678" opacity=".8"><path d="M40 440 Q80 310 130 440Z"/><path d="M100 440 Q145 300 195 440Z"/><path d="M450 435 Q495 305 545 435Z"/><path d="M520 440 Q565 320 620 440Z"/></g>
+          <g fill="#66856d"><circle cx="70" cy="425" r="36"/><circle cx="125" cy="438" r="40"/><circle cx="520" cy="425" r="42"/><circle cx="578" cy="440" r="34"/></g>
+        </g>
+
+        <!-- Clearing ground -->
+        <g id="layer-ground">
+          <path d="M-1400 480 L0 480 Q150 440 300 490 T600 470 L2000 480 L2000 960 L-1400 960Z" fill="#8fa77b"/>
+          <path d="M-1400 600 L0 600 Q200 540 360 590 T600 575 L2000 585 L2000 960 L-1400 960Z" fill="#a5b184"/>
+          <path d="M-1400 770 L0 770 Q220 720 400 765 T600 750 L2000 760 L2000 960 L-1400 960Z" fill="#c3b78c" opacity=".55"/>
+        </g>
+
+        <!-- Pond (low centre) -->
+        <g transform="translate(-364 348) scale(.75)">
+          <g id="obj-pond" class="world-object" data-object-id="pond" role="button" tabindex="0" aria-label="Tap the pond">
+            <ellipse cx="880" cy="600" rx="215" ry="83" fill="#587b70" opacity=".3"/>
+            <path d="M684 579 Q720 508 840 518 Q944 488 1050 548 Q1120 594 1050 643 Q950 692 816 660 Q690 650 684 579Z" fill="url(#pond-water)" stroke="#587b70" stroke-width="9"/>
+            <path d="M728 576 Q805 545 885 565 T1033 570" fill="none" stroke="#d4e0c5" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+            <path d="M765 618 Q850 595 930 618" fill="none" stroke="#d4e0c5" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+            <g fill="#789c78" stroke="#526f5c" stroke-width="4"><path d="M728 547 Q684 520 670 550 Q706 567 728 547Z"/><path d="M1040 630 Q1084 597 1104 626 Q1076 653 1040 630Z"/></g>
+            <g class="pond-ripple" fill="none" stroke="#e8ead3" stroke-width="4" opacity=".8"><ellipse cx="870" cy="580" rx="28" ry="9"/><ellipse cx="870" cy="580" rx="50" ry="16"/></g>
           </g>
+        </g>
 
-          <!-- Layer 3: clearing ground -->
-          <g id="layer-ground">
-            <path d="M0 500 Q170 445 350 505 T720 490 T1200 500 L1200 760 L0 760Z" fill="#8fa77b"/>
-            <path d="M0 585 Q230 520 440 580 T850 560 T1200 590 L1200 760 L0 760Z" fill="#a5b184"/>
-            <path d="M0 690 Q240 625 460 675 T900 660 T1200 680 L1200 760 L0 760Z" fill="#c3b78c" opacity=".55"/>
+        <!-- Fallen log -->
+        <g transform="translate(-311 312) scale(.85)">
+          <g id="obj-log" class="world-object" data-object-id="fallen-log" role="button" tabindex="0" aria-label="Look under the fallen log">
+            <path d="M730 692 Q778 653 870 675 Q923 690 944 719 L765 744 Q720 731 730 692Z" fill="#9a7151" stroke="#674e3e" stroke-width="7"/>
+            <ellipse cx="932" cy="709" rx="21" ry="26" fill="#c69b6d" stroke="#674e3e" stroke-width="6"/>
+            <ellipse cx="932" cy="709" rx="9" ry="13" fill="none" stroke="#8c654a" stroke-width="4"/>
+            <path d="M760 684 Q780 676 799 684" stroke="#cba477" stroke-width="5" fill="none"/>
           </g>
+        </g>
 
-          <!-- Layer 4: crooked tree -->
+        <!-- Crooked tree (left, tall) -->
+        <g transform="translate(68 268) scale(.65)">
           <g id="obj-tree" class="world-object" data-object-id="crooked-tree" role="button" tabindex="0" aria-label="Inspect the crooked tree">
             <ellipse cx="245" cy="645" rx="180" ry="27" fill="#5c765d" opacity=".25" filter="url(#soft-shadow)"/>
             <path d="M178 650 Q208 555 198 466 Q190 365 242 290 Q274 245 256 183 Q250 145 292 125 Q326 115 340 150 Q314 166 312 197 Q303 250 340 286 Q375 320 354 374 Q333 425 359 488 Q382 560 400 650Z" fill="#866447" stroke="#5d4a3b" stroke-width="9" stroke-linejoin="round"/>
@@ -73,32 +95,24 @@
               <path d="M70 260 Q28 211 66 160 Q83 104 151 119 Q194 74 242 119 Q286 73 335 115 Q394 105 420 161 Q465 190 428 240 Q395 291 328 273 Q277 315 224 280 Q165 314 127 280Z"/>
               <path d="M270 174 Q248 112 298 69 Q352 43 390 89 Q444 89 453 144 Q474 192 425 219 Q373 248 330 212Z"/>
             </g>
-            <g fill="#91a67b" opacity=".8">
-              <circle cx="116" cy="190" r="26"/><circle cx="194" cy="142" r="31"/><circle cx="324" cy="114" r="25"/><circle cx="386" cy="183" r="28"/>
-            </g>
+            <g fill="#91a67b" opacity=".8"><circle cx="116" cy="190" r="26"/><circle cx="194" cy="142" r="31"/><circle cx="324" cy="114" r="25"/><circle cx="386" cy="183" r="28"/></g>
             <path d="M185 648 Q240 620 285 650 M310 650 Q345 615 383 647" stroke="#5d4a3b" stroke-width="9" fill="none" stroke-linecap="round"/>
             <path d="M205 482 Q226 461 246 480" stroke="#5d4a3b" stroke-width="6" fill="none" stroke-linecap="round"/>
             <path d="M265 500 Q287 480 302 500" stroke="#5d4a3b" stroke-width="5" fill="none" stroke-linecap="round"/>
-            <text x="246" y="690" class="scene-whisper">the old one</text>
           </g>
+        </g>
 
-          <!-- Layer 5: pond -->
-          <g id="obj-pond" class="world-object" data-object-id="pond" role="button" tabindex="0" aria-label="Tap the pond">
-            <ellipse cx="880" cy="600" rx="215" ry="83" fill="#587b70" opacity=".3"/>
-            <path d="M684 579 Q720 508 840 518 Q944 488 1050 548 Q1120 594 1050 643 Q950 692 816 660 Q690 650 684 579Z" fill="url(#pond-water)" stroke="#587b70" stroke-width="9"/>
-            <path d="M728 576 Q805 545 885 565 T1033 570" fill="none" stroke="#d4e0c5" stroke-width="7" stroke-linecap="round" opacity=".7"/>
-            <path d="M765 618 Q850 595 930 618" fill="none" stroke="#d4e0c5" stroke-width="5" stroke-linecap="round" opacity=".55"/>
-            <g fill="#789c78" stroke="#526f5c" stroke-width="4">
-              <path d="M728 547 Q684 520 670 550 Q706 567 728 547Z"/>
-              <path d="M1040 630 Q1084 597 1104 626 Q1076 653 1040 630Z"/>
-            </g>
-            <g class="pond-ripple" fill="none" stroke="#e8ead3" stroke-width="4" opacity=".8">
-              <ellipse cx="870" cy="580" rx="28" ry="9"/><ellipse cx="870" cy="580" rx="50" ry="16"/>
-            </g>
-            <text x="884" y="704" class="scene-whisper">the listening pond</text>
+        <!-- Mysterious stone (right, on the rise) -->
+        <g transform="translate(-615 85)">
+          <g id="obj-stone" class="world-object" data-object-id="mysterious-stone" role="button" tabindex="0" aria-label="Read the mysterious stone">
+            <path d="M1000 482 Q1008 437 1054 432 Q1097 442 1110 486 Q1090 515 1038 510 Q1008 509 1000 482Z" fill="#9d9b83" stroke="#666b5c" stroke-width="6"/>
+            <path d="M1035 466 Q1053 449 1071 467 M1045 487 Q1062 478 1077 487" stroke="#e9dfc6" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <circle cx="1058" cy="479" r="4" fill="#e9dfc6"/>
           </g>
+        </g>
 
-          <!-- Layer 6: mushrooms -->
+        <!-- Mushrooms -->
+        <g transform="translate(-77 178) scale(.8)">
           <g id="obj-mushrooms" class="world-object" data-object-id="mushroom-cluster" role="button" tabindex="0" aria-label="Inspect the mushrooms">
             <path d="M520 643 Q525 590 542 574 Q560 556 574 580 Q590 605 590 648Z" fill="#eee0bd" stroke="#725b49" stroke-width="6"/>
             <path d="M490 590 Q494 540 555 526 Q617 531 626 586 Q570 605 490 590Z" fill="#c87961" stroke="#805546" stroke-width="7"/>
@@ -107,104 +121,111 @@
             <path d="M594 622 Q604 583 643 581 Q686 587 692 625 Q645 638 594 622Z" fill="#dca16d" stroke="#805546" stroke-width="6"/>
             <g fill="#f3e6c9"><circle cx="628" cy="600" r="6"/><circle cx="660" cy="608" r="6"/></g>
           </g>
+        </g>
 
-          <!-- Layer 7: flowers -->
-          <g id="obj-flowers" class="world-object" data-object-id="flower-patch" role="button" tabindex="0" aria-label="Pick a flower">
-            <g stroke="#55795b" stroke-width="5" fill="none" stroke-linecap="round">
-              <path d="M430 690 Q425 635 447 600"/><path d="M470 710 Q474 650 487 630"/><path d="M1100 696 Q1090 642 1114 606"/>
-            </g>
-            <g fill="#e6b6ad" stroke="#9b7167" stroke-width="3">
-              <circle cx="447" cy="594" r="12"/><circle cx="431" cy="600" r="12"/><circle cx="447" cy="611" r="12"/><circle cx="461" cy="600" r="12"/>
-              <circle cx="487" cy="625" r="11"/><circle cx="473" cy="631" r="11"/><circle cx="487" cy="641" r="11"/><circle cx="501" cy="631" r="11"/>
-            </g>
+        <!-- Flowers (two small clumps, one object) -->
+        <g id="obj-flowers" class="world-object" data-object-id="flower-patch" role="button" tabindex="0" aria-label="Pick a flower">
+          <g transform="translate(-325 120)"><g class="sway-soft">
+            <g stroke="#55795b" stroke-width="5" fill="none" stroke-linecap="round"><path d="M430 690 Q425 635 447 600"/><path d="M470 710 Q474 650 487 630"/></g>
+            <g fill="#e6b6ad" stroke="#9b7167" stroke-width="3"><circle cx="447" cy="594" r="12"/><circle cx="431" cy="600" r="12"/><circle cx="447" cy="611" r="12"/><circle cx="461" cy="600" r="12"/><circle cx="487" cy="625" r="11"/><circle cx="473" cy="631" r="11"/><circle cx="487" cy="641" r="11"/><circle cx="501" cy="631" r="11"/></g>
             <g fill="#e4b65f"><circle cx="447" cy="601" r="7"/><circle cx="487" cy="632" r="7"/></g>
-            <g fill="#f3d98d" stroke="#b18b4f" stroke-width="3">
-              <circle cx="1114" cy="601" r="11"/><circle cx="1100" cy="607" r="11"/><circle cx="1114" cy="619" r="11"/><circle cx="1128" cy="607" r="11"/>
-            </g>
+          </g></g>
+          <g transform="translate(-899 209)"><g class="sway-soft sway-late">
+            <path d="M1100 696 Q1090 642 1114 606" stroke="#55795b" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <g fill="#f3d98d" stroke="#b18b4f" stroke-width="3"><circle cx="1114" cy="601" r="11"/><circle cx="1100" cy="607" r="11"/><circle cx="1114" cy="619" r="11"/><circle cx="1128" cy="607" r="11"/></g>
             <circle cx="1114" cy="608" r="6" fill="#a96c51"/>
-          </g>
+          </g></g>
+        </g>
 
-          <!-- Layer 8: fallen log -->
-          <g id="obj-log" class="world-object" data-object-id="fallen-log" role="button" tabindex="0" aria-label="Look under the fallen log">
-            <path d="M730 692 Q778 653 870 675 Q923 690 944 719 L765 744 Q720 731 730 692Z" fill="#9a7151" stroke="#674e3e" stroke-width="7"/>
-            <ellipse cx="932" cy="709" rx="21" ry="26" fill="#c69b6d" stroke="#674e3e" stroke-width="6"/>
-            <ellipse cx="932" cy="709" rx="9" ry="13" fill="none" stroke="#8c654a" stroke-width="4"/>
-            <path d="M760 684 Q780 676 799 684" stroke="#cba477" stroke-width="5" fill="none"/>
+        <!-- Butterfly -->
+        <g transform="translate(470 360)">
+          <g id="obj-butterfly" class="world-object" data-object-id="butterfly" role="button" tabindex="0" aria-label="Follow the butterfly">
+            <g class="butterfly-wings"><path d="M0 0 Q-30 -35 -35 -5 Q-30 17 -3 8 Q3 -12 0 0 Q30 -35 35 -5 Q30 17 3 8Z" fill="#e8b2a5" stroke="#866d5b" stroke-width="3"/></g>
+            <path d="M0 -2 L0 13" stroke="#66594b" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="-4" r="4" fill="#66594b"/>
           </g>
+        </g>
 
-          <!-- Layer 9: mysterious stone -->
-          <g id="obj-stone" class="world-object" data-object-id="mysterious-stone" role="button" tabindex="0" aria-label="Read the mysterious stone">
-            <path d="M1000 482 Q1008 437 1054 432 Q1097 442 1110 486 Q1090 515 1038 510 Q1008 509 1000 482Z" fill="#9d9b83" stroke="#666b5c" stroke-width="6"/>
-            <path d="M1035 466 Q1053 449 1071 467 M1045 487 Q1062 478 1077 487" stroke="#e9dfc6" stroke-width="5" fill="none" stroke-linecap="round"/>
-            <circle cx="1058" cy="479" r="4" fill="#e9dfc6"/>
-          </g>
-
-          <!-- Layer 10: companion -->
+        <!-- Mothling, hovering between the tree and the stone -->
+        <g transform="translate(16 -78)">
           <g id="companion" class="companion world-object" data-object-id="mothling" role="button" tabindex="0" aria-label="Say hello to the little creature">
-            <ellipse cx="380" cy="566" rx="45" ry="12" fill="#4f6655" opacity=".2"/>
-            <g class="moth-wings">
-              <path d="M376 534 Q327 480 316 519 Q315 551 369 555Z" fill="#e8d8bd" stroke="#776b5c" stroke-width="5"/>
-              <path d="M391 534 Q433 480 447 519 Q447 551 398 555Z" fill="#e8d8bd" stroke="#776b5c" stroke-width="5"/>
-              <path d="M375 541 Q347 514 335 530 M398 541 Q422 514 434 530" stroke="#b89c7d" stroke-width="4" fill="none"/>
+            <g class="moth-bob">
+              <ellipse cx="380" cy="566" rx="45" ry="12" fill="#4f6655" opacity=".2"/>
+              <g class="moth-wings">
+                <path d="M376 534 Q327 480 316 519 Q315 551 369 555Z" fill="#e8d8bd" stroke="#776b5c" stroke-width="5"/>
+                <path d="M391 534 Q433 480 447 519 Q447 551 398 555Z" fill="#e8d8bd" stroke="#776b5c" stroke-width="5"/>
+                <path d="M375 541 Q347 514 335 530 M398 541 Q422 514 434 530" stroke="#b89c7d" stroke-width="4" fill="none"/>
+              </g>
+              <ellipse cx="384" cy="548" rx="24" ry="28" fill="#b99b7b" stroke="#776b5c" stroke-width="5"/>
+              <g class="moth-eye"><circle cx="376" cy="544" r="3.5" fill="#403c35"/><circle cx="392" cy="544" r="3.5" fill="#403c35"/></g>
+              <g class="moth-eye-closed" fill="none" stroke="#403c35" stroke-width="3" stroke-linecap="round"><path d="M372 544 Q376 548 380 544"/><path d="M388 544 Q392 548 396 544"/></g>
+              <path d="M379 555 Q384 560 389 555" stroke="#665348" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M376 520 Q365 498 357 505 M392 520 Q404 498 411 505" stroke="#776b5c" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <circle cx="357" cy="505" r="5" fill="#d8b78f"/><circle cx="411" cy="505" r="5" fill="#d8b78f"/>
             </g>
-            <ellipse cx="384" cy="548" rx="24" ry="28" fill="#b99b7b" stroke="#776b5c" stroke-width="5"/>
-            <circle cx="376" cy="544" r="3.5" fill="#403c35"/><circle cx="392" cy="544" r="3.5" fill="#403c35"/>
-            <path d="M379 555 Q384 560 389 555" stroke="#665348" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-            <path d="M376 520 Q365 498 357 505 M392 520 Q404 498 411 505" stroke="#776b5c" stroke-width="4" fill="none" stroke-linecap="round"/>
-            <circle cx="357" cy="505" r="5" fill="#d8b78f"/><circle cx="411" cy="505" r="5" fill="#d8b78f"/>
           </g>
+        </g>
 
-          <!-- Foreground grasses -->
-          <g id="layer-foreground" fill="none" stroke="#607b5e" stroke-width="6" stroke-linecap="round">
-            <path d="M30 760 Q45 705 28 674 M45 760 Q68 712 86 698 M1160 760 Q1140 708 1160 680 M1180 760 Q1172 716 1195 702"/>
-            <path d="M650 760 Q642 719 662 693 M675 760 Q690 720 710 710"/>
-          </g>
+        <!-- Foreground grasses -->
+        <g id="layer-foreground" fill="none" stroke="#607b5e" stroke-width="5" stroke-linecap="round" pointer-events="none">
+          <g class="grass"><path d="M24 960 Q36 905 22 870 M40 960 Q60 915 76 902"/></g>
+          <g class="grass grass-b"><path d="M560 960 Q552 910 572 880 M580 960 Q572 920 592 905"/></g>
+          <g class="grass grass-c"><path d="M286 960 Q278 925 296 900 M308 960 Q322 925 340 915"/></g>
+        </g>
 
-          <!-- Ambient particles -->
-          <g id="ambient-particles" aria-hidden="true">
-            <circle class="firefly firefly-one" cx="570" cy="340" r="4"/>
-            <circle class="firefly firefly-two" cx="760" cy="280" r="3"/>
-            <circle class="firefly firefly-three" cx="1020" cy="350" r="4"/>
-          </g>
-        </svg>
-      </div>
+        <!-- Fireflies drift slowly -->
+        <g id="ambient-particles" aria-hidden="true" pointer-events="none">
+          <circle class="firefly firefly-one" cx="190" cy="520" r="4"/><circle class="firefly firefly-two" cx="300" cy="420" r="3"/>
+          <circle class="firefly firefly-three" cx="500" cy="440" r="4"/><circle class="firefly firefly-four" cx="130" cy="650" r="3"/>
+          <circle class="firefly firefly-five" cx="400" cy="660" r="4"/><circle class="firefly firefly-six" cx="440" cy="300" r="3"/>
+        </g>
+        <g id="fx" aria-hidden="true" pointer-events="none"></g>
+      </svg>
     </section>
 
     <section class="message-slot" aria-live="polite" aria-atomic="true">
-      <p id="world-message">A little clearing, tucked away from everything else.</p>
+      <p id="world-message"></p>
     </section>
   </main>
 
-  <section class="sleep-screen" id="sleep-screen" hidden aria-live="polite">
-    <div class="sleep-card">
-      <div class="sleep-moon" aria-hidden="true">☾</div>
-      <p class="sleep-eyebrow">THE CLEARING IS RESTING</p>
-      <h1 id="sleep-title">Time for a little pause.</h1>
-      <p id="sleep-copy">Choose how long the world should nap.</p>
-      <div class="nap-choices" id="nap-choices">
-        <button class="nap-choice" data-nap="15">15 minutes</button>
-        <button class="nap-choice" data-nap="30">30 minutes</button>
-        <button class="nap-choice" data-nap="60">1 hour</button>
-      </div>
-      <p class="sleep-countdown" id="sleep-countdown" hidden></p>
-      <button class="wake-button" id="wake-button" disabled hidden>Hold to wake the world</button>
-      <p class="wake-hint" id="wake-hint" hidden>Keep holding until the little light fills.</p>
-      <div class="wake-progress" id="wake-progress" hidden><span></span></div>
+  <div id="dusk-veil" aria-hidden="true"></div>
+
+  <section class="sleep-screen" id="sleep-screen" hidden>
+    <svg class="sleep-art" viewBox="0 0 360 260" aria-hidden="true">
+      <g fill="#f3e9c6"><circle cx="40" cy="40" r="2.2"/><circle cx="110" cy="22" r="1.8"/><circle cx="180" cy="58" r="2.4"/><circle cx="330" cy="40" r="2"/><circle cx="60" cy="110" r="1.8"/><circle cx="215" cy="20" r="1.6"/><circle cx="320" cy="125" r="2"/></g>
+      <path d="M270 36 A32 32 0 1 0 296 94 A25 25 0 1 1 270 36Z" fill="#f7efc8"/>
+      <path d="M-100 250 Q60 188 180 224 T460 214 L460 260 L-100 260Z" fill="#2a3050"/>
+      <g stroke="#6f6657" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M156 206 Q124 188 114 212 Q120 234 152 230Z" fill="#d9c9ae"/>
+        <path d="M172 206 Q204 188 214 212 Q208 234 176 230Z" fill="#d9c9ae"/>
+        <ellipse cx="164" cy="212" rx="22" ry="20" fill="#b99b7b"/>
+        <path d="M153 209 q4 4 8 0 M167 209 q4 4 8 0" fill="none" stroke="#403c35" stroke-width="3"/>
+        <path d="M156 194 Q148 178 140 184 M172 194 Q180 180 188 186" fill="none"/>
+        <path d="M128 224 Q164 244 202 224 Q190 244 164 246 Q138 244 128 224Z" fill="#8fae78"/>
+      </g>
+    </svg>
+    <span class="zzz" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span>
+    <h1 id="sleep-title">Elsewhere is having a little nap.</h1>
+    <p id="sleep-copy">Shhh. Even the fireflies are resting.</p>
+    <div class="nap-choices" id="nap-choices" hidden>
+      <button class="nap-choice" data-nap="15">15 minutes</button>
+      <button class="nap-choice" data-nap="30">30 minutes</button>
+      <button class="nap-choice" data-nap="60">1 hour</button>
     </div>
+    <p class="sleep-when" id="sleep-when" hidden></p>
+    <button class="wake-button" id="wake-button" hidden aria-label="Hold for three seconds to wake Elsewhere">Hold to wake</button>
+    <div class="wake-progress" id="wake-progress" hidden aria-hidden="true"><span></span></div>
   </section>
 
   <dialog id="journal-dialog" class="paper-dialog">
-    <div class="dialog-heading"><div><p class="eyebrow">FIELD NOTES</p><h2>Your little journal</h2></div><button class="close-button" data-close="journal-dialog" aria-label="Close journal">×</button></div>
-    <p class="dialog-intro">A record of things that have crossed your path.</p>
+    <div class="dialog-heading"><h2>Field journal</h2><button class="close-button" data-close="journal-dialog" aria-label="Close journal">×</button></div>
     <div id="journal-list" class="journal-list"></div>
     <div class="dialog-actions"><button class="text-button" id="export-save">Export my world</button><button class="text-button danger" id="reset-save">Start over</button></div>
   </dialog>
 
   <dialog id="settings-dialog" class="paper-dialog">
-    <div class="dialog-heading"><div><p class="eyebrow">A FEW PREFERENCES</p><h2>World settings</h2></div><button class="close-button" data-close="settings-dialog" aria-label="Close settings">×</button></div>
+    <div class="dialog-heading"><h2>Settings</h2><button class="close-button" data-close="settings-dialog" aria-label="Close settings">×</button></div>
     <label class="setting-row" for="season-select"><span>Season</span><select id="season-select"><option value="auto">The world's own season</option><option value="spring">Spring</option><option value="summer">Summer</option><option value="autumn">Autumn</option><option value="winter">Winter</option></select></label>
     <label class="setting-row"><span>Reduce movement</span><input type="checkbox" id="motion-toggle"></label>
-    <p class="small-note">Your discoveries are saved on this device. Elsewhere is entirely silent.</p>
   </dialog>
 
   <script type="module" src="./js/app.js"></script>
