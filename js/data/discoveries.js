@@ -4,7 +4,11 @@ export const DISCOVERIES = [
   { id:"pond-ripple", name:"A pond ripple", category:"curiosity", description:"A circle of water that seems to take its time disappearing.", icon:"〰" },
   { id:"pink-flower", name:"A pink wildflower", category:"flora", description:"It smells faintly of warm paper and rain.", icon:"✿" },
   { id:"log-secret", name:"A secret under the log", category:"curiosity", description:"A smooth little pebble with a white stripe.", icon:"◒" },
-  { id:"stone-message", name:"A message in the stone", category:"mystery", description:"It says: 'You are not late. The woods have no clocks.'", icon:"✧" }
+  { id:"stone-message", name:"A message in the stone", category:"mystery", description:"It says: 'You are not late. The woods have no clocks.'", icon:"✧" },
+  { id:"spring-bud", name:"A spring bud", category:"season", description:"Folded tight, like a very small secret.", icon:"🌱" },
+  { id:"summer-shade", name:"A pool of warm shade", category:"season", description:"It is exactly the size of one long sit-down.", icon:"☀" },
+  { id:"autumn-leaf", name:"A very red leaf", category:"season", description:"It seems proud of itself, and fair enough.", icon:"🍁" },
+  { id:"winter-frost", name:"A frosted twig", category:"season", description:"The frost has drawn a tiny map on it.", icon:"❄" }
 ];
 
 // lines[0] is shown the first time an object is touched; after that messages
@@ -12,7 +16,7 @@ export const DISCOVERIES = [
 // anim: reaction name (or list to pick from). fx: particles released.
 export const OBJECTS = {
   "crooked-tree": {
-    discovery: "old-leaf", anim: "sway", fx: { kind: "leaf", n: 4, opts: { fall: true, spread: 50, ms: 1800 } },
+    discovery: "old-leaf", seasonal: { spring: "spring-bud", summer: "summer-shade", autumn: "autumn-leaf", winter: "winter-frost" }, anim: "sway", fx: { kind: "leaf", n: 4, opts: { fall: true, spread: 50, ms: 1800 } },
     lines: ["The old tree creaks, although there isn't any wind.", "A leaf drifts down and lands somewhere nearby.", "The branches seem to be thinking something over."],
     sfx: ["rustle rustle", "a leaf fell. on purpose.", "shhh…", "creeeak"]
   },
@@ -38,7 +42,7 @@ export const OBJECTS = {
   },
   "mysterious-stone": {
     discovery: "stone-message", anim: "glow", fx: { kind: "star", n: 3 },
-    lines: ["The stone has a message for you: You are not late. The woods have no clocks.", "The markings are older than the path.", "A small fortune glows faintly: today is allowed to be slow.", "A small fortune: someone, somewhere, is thinking kindly of you."],
+    lines: ["The stone has a message for you: You are not late. The woods have no clocks.", "The markings are older than the path.", "A small fortune glows faintly: today is allowed to be slow.", "A small fortune: someone, somewhere, is thinking kindly of you.", "A small fortune: the next small thing is enough.", "A small fortune: you may put something down for a while.", "A small fortune: rest is also a way of getting somewhere.", "A small fortune: soft is not the same as weak."],
     sfx: ["hmmmm", "glow…", "ooooh", "hum"]
   },
   "mothling": {
@@ -58,5 +62,13 @@ export const DAYDREAMS = [
   "Mothling is daydreaming about a very large leaf.",
   "Somewhere, a mushroom is telling a long, quiet story.",
   "A firefly has lost count again. It seems content.",
-  "The pond is practising being a mirror."
+  "The pond is practising being a mirror.",
+  "Mothling is wondering whether clouds ever get tired."
 ];
+
+export const SEASON_DAYDREAMS = {
+  spring: ["Somewhere under the leaves, something is thinking about becoming a flower.", "The puddles are practising being small skies."],
+  summer: ["The afternoon is so long that the shadows have sat down.", "A bee has forgotten what it came for, and is fine about it."],
+  autumn: ["The old tree is counting its leaves and losing track on purpose.", "Everything smells of apples that nobody has picked."],
+  winter: ["The frost is drawing very small maps.", "Mothling is wondering if snow is just quiet that fell."]
+};

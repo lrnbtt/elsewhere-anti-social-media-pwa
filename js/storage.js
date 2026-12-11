@@ -6,7 +6,7 @@ const DEFAULT_SAVE = {
   schemaVersion: 1,
   player: { firstVisit: null, lastVisit: null },
   world: { location: "clearing", seasonOverride: "auto" },
-  companion: { name: "Mochi", currentState: "idle", visits: 0 },
+  companion: { name: "Mothling", currentState: "idle", visits: 0 },
   discoveries: [],
   interactions: {},
   settings: { reducedMotion: false }
@@ -37,7 +37,7 @@ export async function loadSave() {
     if (!db) return readFallback();
     return await new Promise((resolve, reject) => {
       const request = db.transaction(STORE, "readonly").objectStore(STORE).get("main");
-      request.onsuccess = () => resolve(request.result || structuredClone(DEFAULT_SAVE));
+      request.onsuccess = () => resolve({ ...structuredClone(DEFAULT_SAVE), ...(request.result || {}) });
       request.onerror = () => reject(request.error);
     });
   } catch (error) {
@@ -67,15 +67,10 @@ export async function saveGame(state) {
   }
 }
 
-export async function clearSave() {
-  const db = await getDB();
-  if (db) await new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE, "readwrite");
-    tx.objectStore(STORE).delete("main");
-    tx.oncomplete = resolve;
-    tx.onerror = () => reject(tx.error);
-  });
-  localStorage.removeItem("elsewhere-save");
+export async function importSave(file) {
+  const data = JSON.parse(await file.text());
+  if (!data || typeof data !== "object" || !Array.isArray(data.discoveries)) throw new Error("Not an Elsewhere backup");
+  return { ...structuredClone(DEFAULT_SAVE), ...data };
 }
 
 export function exportSave(state) {

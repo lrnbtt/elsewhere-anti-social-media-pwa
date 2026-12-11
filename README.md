@@ -1,4 +1,4 @@
-# Elsewhere v0.3
+# Elsewhere v0.4
 
 A tiny, hand-drawn woodland you can visit for two minutes. Silent, offline-capable, and it asks you to go and rest afterwards.
 
@@ -16,7 +16,7 @@ All paths are relative, so it works from a project URL such as `https://you.gith
 
 ## Updating an existing install
 
-The service worker cache is now named `elsewhere-v03`, so the new version replaces v0.2 automatically. If your phone still shows the old landscape layout, close the app completely and open it again (or clear site data once).
+The service worker cache is now named `elsewhere-v04`, so the new version replaces v0.3 automatically. If your phone still shows the old landscape layout, close the app completely and open it again (or clear site data once).
 
 ## Run locally
 
@@ -31,6 +31,8 @@ Then open `http://localhost:8000` (service workers need http, not `file://`).
 - During the last 30 seconds the world grows sleepy: the light dims, stars appear, animations slow and Mothling yawns.
 - When time is up you pick a **15 minute, 30 minute or 1 hour** nap. The wake time is saved, so reopening the app during the nap shows the sleeping screen.
 - After the nap, **hold the button for three seconds** to wake the world. A new two-minute visit begins.
+- During a nap, **Wake it a little early** skips the wait. You still hold the button for three seconds to wake the world.
+- "Export my world" and "Import my world" back up and restore discoveries. Importing keeps this device's visit and nap timers.
 - "Start over" in the journal only clears discoveries. It does not touch the visit or nap timestamps.
 
 ## Files

@@ -212,14 +212,16 @@
       <button class="nap-choice" data-nap="60">1 hour</button>
     </div>
     <p class="sleep-when" id="sleep-when" hidden></p>
+    <button class="text-button wake-early" id="wake-early" hidden>Wake it a little early</button>
     <button class="wake-button" id="wake-button" hidden aria-label="Hold for three seconds to wake Elsewhere">Hold to wake</button>
     <div class="wake-progress" id="wake-progress" hidden aria-hidden="true"><span></span></div>
   </section>
 
   <dialog id="journal-dialog" class="paper-dialog">
     <div class="dialog-heading"><h2>Field journal</h2><button class="close-button" data-close="journal-dialog" aria-label="Close journal">×</button></div>
+    <p class="journal-progress" id="journal-progress"></p>
     <div id="journal-list" class="journal-list"></div>
-    <div class="dialog-actions"><button class="text-button" id="export-save">Export my world</button><button class="text-button danger" id="reset-save">Start over</button></div>
+    <div class="dialog-actions"><button class="text-button" id="export-save">Export my world</button><label class="text-button">Import my world<input type="file" id="import-save" accept="application/json" hidden></label><button class="text-button danger" id="reset-save">Start over</button></div>
   </dialog>
 
   <dialog id="settings-dialog" class="paper-dialog">

@@ -1,4 +1,4 @@
-const CACHE_NAME = "elsewhere-v03";
+const CACHE_NAME = "elsewhere-v04";
 const APP_SHELL = [
   "./", "./index.html", "./manifest.json", "./css/main.css",
   "./js/app.js", "./js/visit.js", "./js/fx.js", "./js/storage.js",
@@ -7,7 +7,7 @@ const APP_SHELL = [
 ];
 
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => Promise.allSettled(APP_SHELL.map(url => cache.add(url)))));
   self.skipWaiting();
 });
 

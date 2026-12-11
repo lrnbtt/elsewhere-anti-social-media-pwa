@@ -17,6 +17,7 @@ export function createVisit(state, { say, onWake }) {
   const choices = $("#nap-choices");
   const when = $("#sleep-when");
   const wake = $("#wake-button");
+  const early = $("#wake-early");
   const bar = $("#wake-progress");
   const fill = bar.querySelector("span");
   const root = document.documentElement;
@@ -32,7 +33,7 @@ export function createVisit(state, { say, onWake }) {
     mode = next;
     screen.hidden = next === "awake";
     choices.hidden = next !== "choice";
-    when.hidden = next !== "napping";
+    when.hidden = early.hidden = next !== "napping";
     wake.hidden = bar.hidden = next !== "ready";
     if (next === "choice") {
       title.textContent = "Elsewhere would like a little nap.";
@@ -42,7 +43,7 @@ export function createVisit(state, { say, onWake }) {
       copy.textContent = "Shhh. Even the fireflies are resting.";
     } else if (next === "ready") {
       title.textContent = "Elsewhere is stirring.";
-      copy.textContent = "Whenever you're ready.";
+      copy.textContent = world.cutShort ? "You woke it a little early. That's allowed." : "Whenever you're ready.";
     }
     if (next !== "awake") { $("#world-message").classList.remove("show"); document.activeElement?.blur?.(); }
   }
@@ -84,6 +85,7 @@ export function createVisit(state, { say, onWake }) {
   function wakeWorld() {
     cancelHold();
     world.sleepUntil = null;
+    world.cutShort = false;
     world.sessionStartedAt = Date.now();
     nudges.yawn = nudges.settle = false;
     root.style.setProperty("--dusk", "0");
@@ -113,6 +115,7 @@ export function createVisit(state, { say, onWake }) {
   }
 
   choices.querySelectorAll("[data-nap]").forEach(b => b.addEventListener("click", () => beginNap(Number(b.dataset.nap))));
+  early.addEventListener("click", () => { world.sleepUntil = Date.now(); world.cutShort = true; saveGame(state); tick(); });
   wake.addEventListener("pointerdown", startHold);
   ["pointerup", "pointerleave", "pointercancel"].forEach(t => wake.addEventListener(t, cancelHold));
   wake.addEventListener("contextmenu", e => e.preventDefault());

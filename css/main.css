@@ -107,3 +107,24 @@ button,select { font:inherit; }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
 .reduce-motion *,.reduce-motion *::before,.reduce-motion *::after { animation:none !important; transition:none !important; }
 .reduce-motion .firefly { opacity:.5; }
+
+/* Seasonal colour treatments: foliage, hills and distant trees follow the season */
+.season-spring { --leaf:#7ea06b; --leaf-hi:#b3cf95; --leaf-line:#56765a; --hill-a:#bccaa3; --hill-b:#9bb88b; --pine-a:#7d9d7c; --pine-b:#6a8b70; }
+.season-summer { --leaf:#668c5f; --leaf-hi:#8fb070; --leaf-line:#486a4e; --hill-a:#b9c294; --hill-b:#92a875; --pine-a:#789674; --pine-b:#66856d; }
+.season-autumn { --leaf:#c47f3e; --leaf-hi:#dba75a; --leaf-line:#8a5430; --hill-a:#cdb68f; --hill-b:#b99669; --pine-a:#a98a5f; --pine-b:#9a7a52; }
+.season-winter { --leaf:#dfe8e3; --leaf-hi:#f6f8f4; --leaf-line:#9db0aa; --hill-a:#dfe8e4; --hill-b:#cbd8d3; --pine-a:#a9bbb1; --pine-b:#8fa79c; }
+#obj-tree g[fill="#708b68"] { fill:var(--leaf); stroke:var(--leaf-line); }
+#obj-tree g[fill="#91a67b"] { fill:var(--leaf-hi); }
+#layer-distance > path:nth-of-type(1) { fill:var(--hill-a); }
+#layer-distance > path:nth-of-type(2) { fill:var(--hill-b); }
+#layer-distance g[fill="#789678"] { fill:var(--pine-a); }
+#layer-distance g[fill="#66856d"] { fill:var(--pine-b); }
+
+/* Journal extras and the wake-early button */
+.journal-progress { margin:10px 0 0; color:var(--muted); font-size:15px; }
+.journal-entry[data-category="flora"] { border-left:4px solid var(--moss); }
+.journal-entry[data-category="curiosity"] { border-left:4px solid var(--terracotta); }
+.journal-entry[data-category="mystery"] { border-left:4px solid #8a7fa8; }
+.journal-entry[data-category="season"] { border-left:4px solid #c9a24f; }
+.journal-entry.locked { opacity:.45; border-style:dashed; color:var(--muted); font-size:14px; text-align:center; }
+.wake-early { margin-top:18px; color:#d9d2e6; font-size:16px; }
